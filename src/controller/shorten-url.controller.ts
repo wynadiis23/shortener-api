@@ -20,3 +20,14 @@ shortenUrlController.post("/api/shorten", async (c) => {
     data: response,
   });
 });
+
+shortenUrlController.get("/api/shorten", async (c) => {
+  const userId = c.get("user").id;
+  console.log("Fetching shortened URLs for user:", userId);
+
+  const response = await ShortenURLService.getUserShortenedUrls(userId);
+
+  return c.json({
+    data: response,
+  });
+});
