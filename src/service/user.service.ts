@@ -75,7 +75,9 @@ export class UserService {
     };
   }
 
-  static async get(token: string | null): Promise<User> {
+  static async get(
+    token: string | null
+  ): Promise<Omit<User, "passwordHash" | "token">> {
     const result = UserValidation.TOKEN.safeParse(token);
     if (!result.success) {
       throw new HTTPException(401, {
@@ -85,6 +87,10 @@ export class UserService {
 
     const user = await prismaClient.user.findUnique({
       where: { token: token as string },
+      omit: {
+        passwordHash: true,
+        token: true,
+      },
     });
 
     if (!user) {
