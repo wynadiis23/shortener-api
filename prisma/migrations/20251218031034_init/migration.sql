@@ -1,0 +1,42 @@
+-- CreateTable
+CREATE TABLE "users" (
+    "id" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+    "createdby" TEXT NOT NULL DEFAULT 'system',
+    "updatedby" TEXT NOT NULL DEFAULT 'system',
+    "email" TEXT NOT NULL,
+    "passwordHash" TEXT NOT NULL,
+    "username" TEXT NOT NULL,
+    "isActive" BOOLEAN NOT NULL DEFAULT true,
+
+    CONSTRAINT "users_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "urls" (
+    "id" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+    "createdby" TEXT NOT NULL DEFAULT 'system',
+    "updatedby" TEXT NOT NULL DEFAULT 'system',
+    "originalUrl" TEXT NOT NULL,
+    "shortCode" TEXT NOT NULL,
+    "visitCount" INTEGER NOT NULL DEFAULT 0,
+    "expiresAt" TIMESTAMP(3),
+    "userId" TEXT,
+
+    CONSTRAINT "urls_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateIndex
+CREATE UNIQUE INDEX "users_email_key" ON "users"("email");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "users_username_key" ON "users"("username");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "urls_shortCode_key" ON "urls"("shortCode");
+
+-- AddForeignKey
+ALTER TABLE "urls" ADD CONSTRAINT "urls_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
